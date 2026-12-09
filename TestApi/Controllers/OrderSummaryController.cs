@@ -1,0 +1,30 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using Microsoft.AspNetCore.Mvc;
+using TestApi.Interfaces;
+using TestApi.Models;
+using TestApi.Stubs;
+
+namespace TestApi.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    public class OrderSummaryController : ControllerBase
+    {
+        private readonly IOrderSummary _orderSummary;
+
+        public OrderSummaryController(IOrderSummary orderSummary)
+        {
+            _orderSummary = orderSummary;
+        }
+
+        // GET api/values/5
+        [HttpGet("{id}")]
+        public ActionResult<Response> GetOrderSummary(int id)
+        {
+            return _orderSummary.GetOrderSummary(id);
+        }
+    }
+}
